@@ -825,7 +825,7 @@ button, input, textarea, select { font: inherit; }
   height: 3170px;
   padding: 0;
   overflow: hidden;
-  background: #101f14 url("https://w.ladicdn.com/s750x1100/6801c7e1fbbd4d001283dac2/10_jpeg-20260713130800-xoips.jpg") center top/630px 1127px no-repeat;
+  background: #101f14 url("img/AnhJustMARRIED.webp") center top/630px 420px no-repeat;
 }
 .memories-section::before { position: absolute; top: 612px; left: 0; width: 630px; height: 2477px; background: #38563f; content: ""; }
 .memories-heading { position: absolute; inset: 0; text-align: center; }
