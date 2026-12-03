@@ -44,9 +44,19 @@ document.getElementById("gift-close").addEventListener("click", () => {
 const musicButton = document.getElementById("music-button");
 const audio = new Audio("music.mp3");
 audio.preload = "metadata";
+audio.loop = true;
+audio.autoplay = true;
+audio.volume = 0.72;
+const startMusic = () => {
+  if (!audio.paused) return;
+  audio.play().then(() => musicButton.classList.add("playing")).catch(() => {});
+};
+startMusic();
+window.addEventListener("pointerdown", startMusic, { once: true, passive: true });
+window.addEventListener("keydown", startMusic, { once: true });
 musicButton.addEventListener("click", () => {
   if (audio.paused) {
-    audio.play().then(() => musicButton.classList.add("playing")).catch(() => {});
+    startMusic();
   } else {
     audio.pause();
     musicButton.classList.remove("playing");
