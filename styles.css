@@ -901,7 +901,7 @@ button, input, textarea, select { font: inherit; }
 .guestbook-image {
   position: absolute;
   inset: 0;
-  background: url("img/AnhJustMARRIED.webp") center top/630px 420px no-repeat;
+  background: url("https://w.ladicdn.com/s750x1100/6801c7e1fbbd4d001283dac2/10_jpeg-20260713130800-xoips.jpg") center top/630px 1127px no-repeat;
   z-index: 0;
 }
 .guestbook::after {
