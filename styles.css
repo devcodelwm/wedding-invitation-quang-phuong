@@ -901,7 +901,7 @@ button, input, textarea, select { font: inherit; }
 .guestbook-image {
   position: absolute;
   inset: 0;
-  background: url("img/AnhJustMARRIED.webp") center top/630px 1127px no-repeat;
+  background: url("img/AnhJustMARRIED.webp") center top/630px 420px no-repeat;
   z-index: 0;
 }
 .guestbook::after {
