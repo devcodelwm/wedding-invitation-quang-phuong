@@ -825,9 +825,10 @@ button, input, textarea, select { font: inherit; }
   height: 3170px;
   padding: 0;
   overflow: hidden;
-  background: #101f14;
+  color: #173c24;
+  background: #f7f6f1;
 }
-.memories-section::before { position: absolute; top: 612px; left: 0; width: 630px; height: 2477px; background: #38563f; content: ""; }
+.memories-section::before { position: absolute; top: 612px; left: 0; width: 630px; height: 2477px; background: #f7f6f1; content: ""; }
 .memories-heading { position: absolute; inset: 0; text-align: center; }
 .memories-heading > span {
   position: absolute;
@@ -846,13 +847,14 @@ button, input, textarea, select { font: inherit; }
   font-family: "DM Serif Display", serif;
   font-size: 56px;
   font-weight: 400;
+  color: #173c24;
 }
 .memories-heading i {
   position: absolute;
   top: 601px;
   left: 370px;
   width: 81px;
-  color: white;
+  color: #173c24;
   font-family: "Great Vibes", cursive;
   font-size: 70px;
 }
@@ -864,6 +866,7 @@ button, input, textarea, select { font: inherit; }
   font-family: "DM Serif Display", serif;
   font-size: 48px;
   font-weight: 400;
+  color: #173c24;
 }
 .memories-copy {
   position: absolute;
@@ -873,6 +876,7 @@ button, input, textarea, select { font: inherit; }
   margin: 0;
   font-size: 18px;
   line-height: 1.5;
+  color: #173c24;
 }
 .gallery { position: absolute; inset: 0; display: block; }
 .gallery img { position: absolute; height: auto; object-fit: cover; }
@@ -887,7 +891,7 @@ button, input, textarea, select { font: inherit; }
 .memory-bottom-two { top: 2106px; left: 330px; width: 279px; height: 434px!important; }
 .memory-last-one { top: 2558px; left: 20px; width: 288px; height: 434px!important; }
 .memory-last-two { top: 2558px; left: 330px; width: 279px; height: 434px!important; }
-.gallery-link { position: absolute; top: 3045px; left: 238px; width: 153px; margin: 0; padding: 0; border: 0; font-size: 18px; letter-spacing: 0; }
+.gallery-link { position: absolute; top: 3045px; left: 238px; width: 153px; margin: 0; padding: 0; border: 0; color: #173c24; font-size: 18px; letter-spacing: 0; }
 .gallery-link::after { display: block; width: 18px; height: 18px; margin: 7px auto 0; border-right: 3px solid rgba(255,255,255,.7); border-bottom: 3px solid rgba(255,255,255,.7); content: ""; transform: rotate(45deg); }
 
 .guestbook {
