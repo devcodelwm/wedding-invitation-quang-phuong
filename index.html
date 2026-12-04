@@ -171,10 +171,10 @@
         <h2>Bạn sẽ tham dự chứ?</h2>
         <p>Hãy xác nhận sự có mặt của bạn trước để chúng mình<br>chuẩn bị đón tiếp một cách chu đáo nhất.<br>Trân trọng!</p>
         <form id="rsvp-form">
-          <div class="rsvp-pair"><input type="text" placeholder="Họ và Tên" required><input type="tel" placeholder="Số điện thoại"></div>
+          <div class="rsvp-pair"><input type="text" placeholder="Họ và Tên" required><input type="tel" placeholder="Số điện thoại" inputmode="numeric" pattern="0[0-9]{9}" minlength="10" maxlength="10" required></div>
           <div class="attendance"><label><input type="radio" name="attending" checked> Có, tôi sẽ đến</label><label><input type="radio" name="attending"> Xin lỗi, tôi bận mất rồi</label></div>
           <div class="rsvp-pair"><select><option>Tiệc Cưới nhà Trai</option><option>Tiệc Cưới nhà Gái</option></select><select><option>Tôi tới 1 mình</option><option>Tôi tới cùng gia đình</option><option>Tôi tới cùng người yêu</option><option>2 Người</option><option>3 Người</option><option>4 Người</option><option>5 người</option></select></div>
-          <textarea placeholder="Gửi lời nhắn cho cô dâu chú rể"></textarea>
+          <textarea placeholder="Gửi lời nhắn cho cô dâu chú rể" required></textarea>
           <button type="submit">Gửi Xác Nhận</button>
         </form>
       </div>

@@ -21,7 +21,7 @@
     .sheet-tabs { display:flex; gap:0; margin:26px 0 18px; border-bottom:2px solid var(--forest); }
     .sheet-tab { border-radius:7px 7px 0 0; color:var(--forest); background:#e8e2d4; }
     .sheet-tab.active { color:white; background:var(--forest); }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:28px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px; }
     .stat { padding:18px; border:1px solid #ddd5c4; border-radius:10px; background:white; }
     .stat b { display:block; font-size:32px; font-weight:400; }
     section { margin-top:28px; }
@@ -36,6 +36,7 @@
     .demo-row { color:#8a806d; font-style:italic; background:#fffaf0!important; }
     th { color:#637064; font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
     .empty { padding:22px; color:#718073; }
+    @media (max-width:850px) { .stats { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:650px) { main { padding:22px 16px; } .stats { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -58,7 +59,8 @@
     <button id="logout" class="secondary" type="button">Đăng xuất</button>
     <div class="stats">
       <div class="stat"><span>Tổng xác nhận</span><b id="rsvp-total">0</b></div>
-      <div class="stat"><span>Sẽ tham dự</span><b id="rsvp-coming">0</b></div>
+      <div class="stat"><span>Nhà trai sẽ tham dự</span><b id="rsvp-groom">0</b></div>
+      <div class="stat"><span>Nhà gái sẽ tham dự</span><b id="rsvp-bride">0</b></div>
       <div class="stat"><span>Tổng lời chúc</span><b id="wish-total">0</b></div>
     </div>
     <div class="sheet-tabs" role="tablist">
@@ -98,9 +100,11 @@
       const rsvpRows = data.rsvps.length ? data.rsvps : [{ name:"Nguyễn Văn A (Demo)", phone:"0900000000", attendance:"Có, tôi sẽ đến", party:"Tiệc Cưới nhà Trai", guests:"Tôi tới 1 mình", created_at:"" }];
       const wishRows = data.wishes.length ? data.wishes : [{ name:"Nguyễn Văn A (Demo)", message:"Chúc hai bạn trăm năm hạnh phúc!", created_at:"" }];
       document.getElementById("rsvp-total").textContent = data.rsvps.length;
-      document.getElementById("rsvp-coming").textContent = data.rsvps.filter((item) => item.attendance.includes("Có")).length;
+      const coming = data.rsvps.filter((item) => item.attendance.includes("Có"));
+      document.getElementById("rsvp-groom").textContent = coming.filter((item) => item.party === "Tiệc Cưới nhà Trai").length;
+      document.getElementById("rsvp-bride").textContent = coming.filter((item) => item.party === "Tiệc Cưới nhà Gái").length;
       document.getElementById("wish-total").textContent = data.wishes.length;
-      document.getElementById("rsvp-list").innerHTML = `<table><thead><tr><th>Họ tên</th><th>Số điện thoại</th><th>Tham dự</th><th>Tiệc</th><th>Số người</th><th>Lời nhắn</th><th>Thời gian</th></tr></thead><tbody>${rsvpRows.map((item) => `<tr class="${item.name.includes("(Demo)") ? "demo-row" : ""}"><td>${safe(item.name)}</td><td>${safe(item.phone)}</td><td>${safe(item.attendance)}</td><td>${safe(item.party)}</td><td>${safe(item.guests)}</td><td>${safe(item.message)}</td><td>${date(item.createdAt || item.created_at) || "Mẫu xem trước"}</td></tr>`).join("")}</tbody></table>`;
+      document.getElementById("rsvp-list").innerHTML = `<table><thead><tr><th>Họ tên</th><th>Số điện thoại</th><th>Tham dự</th><th>Tiệc</th><th>Số người</th><th>Lời nhắn</th><th>Thời gian</th></tr></thead><tbody>${rsvpRows.map((item) => `<tr class="${item.name.includes("(Demo)") ? "demo-row" : ""}"><td>${safe(item.name)}</td><td>${safe(item.phone)}</td><td>${safe(item.attendance)}</td><td>${safe(item.party)}</td><td>${safe(item.guests)}</td><td>${safe(item.message) || "—"}</td><td>${date(item.createdAt || item.created_at) || "Mẫu xem trước"}</td></tr>`).join("")}</tbody></table>`;
       document.getElementById("wish-list").innerHTML = `<table><thead><tr><th>Người gửi</th><th>Lời chúc</th><th>Thời gian</th></tr></thead><tbody>${wishRows.map((item) => `<tr class="${item.name.includes("(Demo)") ? "demo-row" : ""}"><td>${safe(item.name)}</td><td>${safe(item.message)}</td><td>${date(item.createdAt || item.created_at) || "Mẫu xem trước"}</td></tr>`).join("")}</tbody></table>`;
     }
     loginForm.addEventListener("submit", async (event) => {
