@@ -542,11 +542,14 @@ button, input, textarea, select { font: inherit; }
 .wedding-day strong {
   position: absolute;
   top: 0;
-  left: 267px;
+  left: 50%;
+  width: 100px;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   font-size: 63px;
   line-height: 69px;
+  text-align: center;
 }
 .wedding-day strong span { display: block; }
 .wedding-day .time-hour, .wedding-day .time-day {
