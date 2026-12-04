@@ -50,7 +50,8 @@ async function showConfirmation(event) {
       phone: inputs[1]?.value.trim() || "",
       attendance: form.querySelector('input[name="attending"]:checked')?.parentElement.textContent.trim() || "",
       party: selects[0]?.value || "",
-      guests: selects[1]?.value || ""
+      guests: selects[1]?.value || "",
+      message: form.querySelector("textarea")?.value.trim() || ""
     };
   } else if (form.id === "wishes-form") {
     const inputs = form.querySelectorAll("input, textarea");

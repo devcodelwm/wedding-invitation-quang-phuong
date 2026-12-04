@@ -5,8 +5,11 @@ create table if not exists public.rsvps (
   attendance text not null,
   party text,
   guests text,
+  message text,
   created_at timestamptz not null default now()
 );
+
+alter table public.rsvps add column if not exists message text;
 
 create table if not exists public.wishes (
   id uuid primary key default gen_random_uuid(),
