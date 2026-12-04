@@ -11,17 +11,29 @@
     main { max-width:1050px; margin:auto; padding:32px; background:var(--ivory); border-radius:18px; box-shadow:0 12px 35px #0001; }
     h1 { margin:0 0 8px; font-family:Georgia,serif; font-weight:400; }
     .sub { margin:0 0 28px; color:#637064; }
+    .auth-panel { max-width:420px; padding:20px; border:1px solid #ddd5c4; border-radius:10px; background:white; }
+    .auth-panel input { display:block; width:100%; margin:8px 0; padding:11px; border:1px solid #d5cfbf; border-radius:5px; }
+    .auth-error { min-height:20px; color:#a33; }
+    #stats-content[hidden] { display:none; }
     .actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
     button { padding:10px 16px; border:1px solid var(--forest); color:white; background:var(--forest); border-radius:6px; cursor:pointer; }
     button.secondary { color:var(--forest); background:transparent; }
+    .sheet-tabs { display:flex; gap:0; margin:26px 0 18px; border-bottom:2px solid var(--forest); }
+    .sheet-tab { border-radius:7px 7px 0 0; color:var(--forest); background:#e8e2d4; }
+    .sheet-tab.active { color:white; background:var(--forest); }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:28px; }
     .stat { padding:18px; border:1px solid #ddd5c4; border-radius:10px; background:white; }
     .stat b { display:block; font-size:32px; font-weight:400; }
     section { margin-top:28px; }
+    section.sheet { display:none; margin-top:0; }
+    section.sheet.active { display:block; }
     h2 { margin:0 0 12px; font-family:Georgia,serif; font-weight:400; }
     .table-wrap { overflow:auto; background:white; border:1px solid #ddd5c4; border-radius:10px; }
     table { width:100%; border-collapse:collapse; min-width:650px; }
     th,td { padding:12px; border-bottom:1px solid #eee8db; text-align:left; vertical-align:top; }
+    tbody tr:nth-child(even) { background:#fbfaf6; }
+    tbody tr:hover { background:#f1eadc; }
+    .demo-row { color:#8a806d; font-style:italic; background:#fffaf0!important; }
     th { color:#637064; font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
     .empty { padding:22px; color:#718073; }
     @media (max-width:650px) { main { padding:22px 16px; } .stats { grid-template-columns:1fr; } }
@@ -31,28 +43,45 @@
   <main>
     <h1>Thống kê thiệp cưới</h1>
     <p class="sub">Dữ liệu được lưu trên trình duyệt này.</p>
+    <form id="login-form" class="auth-panel">
+      <strong>Đăng nhập quản trị</strong>
+      <input id="login-email" type="email" placeholder="Email" required>
+      <input id="login-password" type="password" placeholder="Mật khẩu" required>
+      <p id="auth-error" class="auth-error"></p>
+      <button type="submit">Đăng nhập</button>
+    </form>
+    <div id="stats-content" hidden>
     <div class="actions">
       <button id="refresh" type="button">Làm mới</button>
       <button id="export" class="secondary" type="button">Xuất JSON</button>
     </div>
+    <button id="logout" class="secondary" type="button">Đăng xuất</button>
     <div class="stats">
       <div class="stat"><span>Tổng xác nhận</span><b id="rsvp-total">0</b></div>
       <div class="stat"><span>Sẽ tham dự</span><b id="rsvp-coming">0</b></div>
       <div class="stat"><span>Tổng lời chúc</span><b id="wish-total">0</b></div>
     </div>
-    <section>
+    <div class="sheet-tabs" role="tablist">
+      <button id="tab-rsvp" class="sheet-tab active" type="button" role="tab">Xác nhận tham dự</button>
+      <button id="tab-wishes" class="sheet-tab" type="button" role="tab">Lời chúc</button>
+    </div>
+    <section id="sheet-rsvp" class="sheet active">
       <h2>Xác nhận tham dự</h2>
       <div id="rsvp-list" class="table-wrap"></div>
     </section>
-    <section>
+    <section id="sheet-wishes" class="sheet">
       <h2>Lời chúc</h2>
       <div id="wish-list" class="table-wrap"></div>
     </section>
+    </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const key = "weddingInvitationData";
     const supabaseClient = window.supabase.createClient("https://dsudcgdkmswtuizxnmsx.supabase.co", "sb_publishable_TGsACZGon5iVAI4us9f5mQ_aHLR2vq8");
+    const loginForm = document.getElementById("login-form");
+    const statsContent = document.getElementById("stats-content");
+    const authError = document.getElementById("auth-error");
     const readLocal = () => JSON.parse(localStorage.getItem(key) || '{"rsvps":[],"wishes":[]}');
     const read = async () => {
       const [rsvps, wishes] = await Promise.all([
@@ -66,18 +95,49 @@
     const date = (value) => value ? new Date(value).toLocaleString("vi-VN") : "";
     async function render() {
       const data = await read();
+      const rsvpRows = data.rsvps.length ? data.rsvps : [{ name:"Nguyễn Văn A (Demo)", phone:"0900000000", attendance:"Có, tôi sẽ đến", party:"Tiệc Cưới nhà Trai", guests:"Tôi tới 1 mình", created_at:"" }];
+      const wishRows = data.wishes.length ? data.wishes : [{ name:"Nguyễn Văn A (Demo)", message:"Chúc hai bạn trăm năm hạnh phúc!", created_at:"" }];
       document.getElementById("rsvp-total").textContent = data.rsvps.length;
       document.getElementById("rsvp-coming").textContent = data.rsvps.filter((item) => item.attendance.includes("Có")).length;
       document.getElementById("wish-total").textContent = data.wishes.length;
-      document.getElementById("rsvp-list").innerHTML = data.rsvps.length ? `<table><thead><tr><th>Họ tên</th><th>Số điện thoại</th><th>Tham dự</th><th>Tiệc</th><th>Số người</th><th>Thời gian</th></tr></thead><tbody>${data.rsvps.map((item) => `<tr><td>${safe(item.name)}</td><td>${safe(item.phone)}</td><td>${safe(item.attendance)}</td><td>${safe(item.party)}</td><td>${safe(item.guests)}</td><td>${date(item.createdAt || item.created_at)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Chưa có xác nhận nào.</div>';
-      document.getElementById("wish-list").innerHTML = data.wishes.length ? `<table><thead><tr><th>Người gửi</th><th>Lời chúc</th><th>Thời gian</th></tr></thead><tbody>${data.wishes.map((item) => `<tr><td>${safe(item.name)}</td><td>${safe(item.message)}</td><td>${date(item.createdAt || item.created_at)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Chưa có lời chúc nào.</div>';
+      document.getElementById("rsvp-list").innerHTML = `<table><thead><tr><th>Họ tên</th><th>Số điện thoại</th><th>Tham dự</th><th>Tiệc</th><th>Số người</th><th>Thời gian</th></tr></thead><tbody>${rsvpRows.map((item) => `<tr class="${item.name.includes("(Demo)") ? "demo-row" : ""}"><td>${safe(item.name)}</td><td>${safe(item.phone)}</td><td>${safe(item.attendance)}</td><td>${safe(item.party)}</td><td>${safe(item.guests)}</td><td>${date(item.createdAt || item.created_at) || "Mẫu xem trước"}</td></tr>`).join("")}</tbody></table>`;
+      document.getElementById("wish-list").innerHTML = `<table><thead><tr><th>Người gửi</th><th>Lời chúc</th><th>Thời gian</th></tr></thead><tbody>${wishRows.map((item) => `<tr class="${item.name.includes("(Demo)") ? "demo-row" : ""}"><td>${safe(item.name)}</td><td>${safe(item.message)}</td><td>${date(item.createdAt || item.created_at) || "Mẫu xem trước"}</td></tr>`).join("")}</tbody></table>`;
     }
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authError.textContent = "Đang đăng nhập...";
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById("login-email").value.trim(),
+        password: document.getElementById("login-password").value
+      });
+      authError.textContent = error ? "Email hoặc mật khẩu không đúng." : "";
+      if (!error) { loginForm.hidden = true; statsContent.hidden = false; await render(); }
+    });
+    document.getElementById("logout").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      statsContent.hidden = true;
+      loginForm.hidden = false;
+    });
     document.getElementById("refresh").addEventListener("click", render);
+    document.getElementById("tab-rsvp").addEventListener("click", () => {
+      document.getElementById("sheet-rsvp").classList.add("active");
+      document.getElementById("sheet-wishes").classList.remove("active");
+      document.getElementById("tab-rsvp").classList.add("active");
+      document.getElementById("tab-wishes").classList.remove("active");
+    });
+    document.getElementById("tab-wishes").addEventListener("click", () => {
+      document.getElementById("sheet-wishes").classList.add("active");
+      document.getElementById("sheet-rsvp").classList.remove("active");
+      document.getElementById("tab-wishes").classList.add("active");
+      document.getElementById("tab-rsvp").classList.remove("active");
+    });
     document.getElementById("export").addEventListener("click", async () => {
       const blob = new Blob([JSON.stringify(await read(), null, 2)], { type: "application/json" });
       const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "thong-ke-thiep-cuoi.json"; link.click(); URL.revokeObjectURL(link.href);
     });
-    render();
+    supabaseClient.auth.getSession().then(({ data }) => {
+      if (data.session) { loginForm.hidden = true; statsContent.hidden = false; render(); }
+    });
   </script>
 </body>
 </html>
