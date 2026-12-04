@@ -119,7 +119,7 @@ document.addEventListener("keydown", (event) => {
 // Reveal content as it enters the viewport, matching the sample's gentle
 // fade/slide rhythm while respecting reduced-motion preferences.
 const revealTargets = document.querySelectorAll(
-  ".party-card, .gallery img, .guestbook-card, .gift-box, .rsvp-content"
+  ".party-card, .gallery img, .portrait, .guestbook-card, .gift-box, .rsvp-content"
 );
 revealTargets.forEach((element) => element.classList.add("reveal-target"));
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
@@ -133,4 +133,45 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("Intersec
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
   revealTargets.forEach((element) => revealObserver.observe(element));
+}
+
+// Entrance animations matching the reference invitation's scroll effects.
+const motionGroups = [
+  [".cover h1, .cover-date, .cover-script", "fadeInUp", 0.12],
+  [".section-title, .fine-line, .couple-quote", "fadeInUp", 0.08],
+  [".parents .family-groom, .parents .family-bride", "fadeInUp", 0],
+  [".crest", "zoomIn", 0],
+  [".overline, .guest-title, .invite-copy", "fadeInUp", 0.08],
+  [".couple-names h2:first-child", "fadeInLeft", 0],
+  [".couple-names h2:last-child", "fadeInRight", 0],
+  [".couple-names > span", "zoomIn", 0],
+  [".wedding-day", "fadeInUp", 0],
+  [".calendar-title .year, .calendar-title h2", "fadeInDown", 0.08],
+  [".weekdays, .days", "fadeInUp", 0],
+  [".schedule article", "fadeInUp", 0],
+  [".party-card", "fadeInUp", 0],
+  [".party-caption, .memories-heading, .memories-copy, .thank-you", "fadeInUp", 0],
+  [".gift-box", "bounceIn", 0],
+  [".rsvp-content", "fadeInUp", 0]
+];
+const motionTargets = [];
+motionGroups.forEach(([selector, animation, delay]) => {
+  document.querySelectorAll(selector).forEach((element, index) => {
+    element.classList.add("motion-target");
+    element.style.setProperty("--motion-animation", animation);
+    element.style.setProperty("--motion-delay", `${delay + index * 0.08}s`);
+    motionTargets.push(element);
+  });
+});
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+  motionTargets.forEach((element) => element.classList.add("is-visible"));
+} else {
+  const motionObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+  motionTargets.forEach((element) => motionObserver.observe(element));
 }

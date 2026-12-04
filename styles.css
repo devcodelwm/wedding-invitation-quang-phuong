@@ -54,8 +54,8 @@ button, input, textarea, select { font: inherit; }
   width: 100%;
   height: 100%;
 }
-.cover-photo { inset: auto; top: -60px; left: 0; width: 696px; height: 1042px; object-fit: cover; object-position: center; }
-.cover-shade { background: linear-gradient(180deg, rgba(0,0,0,.16), transparent 28%, rgba(0,0,0,.08) 65%, rgba(0,0,0,.58)); }
+.cover-photo { inset: auto; top: -60px; left: 0; width: 696px; height: 1042px; object-fit: cover; object-position: center; animation: coverPhotoZoom 12s ease-out both; }
+.cover-shade { background: linear-gradient(180deg, rgba(0,0,0,.16), transparent 28%, rgba(0,0,0,.08) 65%, rgba(0,0,0,.58)); animation: coverShadeIn 1.2s ease both; }
 .cover-monogram {
   position: absolute;
   top: 28px;
@@ -138,8 +138,8 @@ button, input, textarea, select { font: inherit; }
   color: white;
   background: linear-gradient(transparent, rgba(0,0,0,.7));
 }
-.portrait-caption span { font-family: "Great Vibes", cursive; font-size: 34px; }
-.portrait-caption h3 { margin: 6px 0 0; font-family: "DM Serif Display", serif; font-size: 39px; font-weight: 400; letter-spacing: 5px; }
+.portrait-caption span { font-family: "Invitation High Spirited", "Great Vibes", cursive; font-size: 38px; line-height: 1; }
+.portrait-caption h3 { margin: 7px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 400; letter-spacing: .5px; line-height: 1.15; }
 .bride { height: 790px; }
 
 .formal-invite {
@@ -406,15 +406,15 @@ button, input, textarea, select { font: inherit; }
 .portrait.groom { top: 440px; }
 .portrait.bride { top: 1260px; height: 840px; }
 .portrait-caption {
-  top: 498px;
+  top: auto;
   right: 0;
-  bottom: auto;
+  bottom: 48px;
   left: 0;
-  padding: 0;
+  padding: 0 12px;
   background: none;
 }
-.portrait-caption span { font-size: 42px; }
-.portrait-caption h3 { margin-top: 6px; font-size: 48px; }
+.portrait-caption span { font-size: 38px; }
+.portrait-caption h3 { margin-top: 6px; font-size: 34px; letter-spacing: 1px; }
 
 .formal-invite {
   height: 1300px;
@@ -1110,7 +1110,64 @@ input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible
   opacity: 1;
   transform: translateY(0);
 }
+.gallery img.reveal-target:nth-child(odd),
+.portrait.groom.reveal-target { transform: translateX(-34px); }
+.gallery img.reveal-target:nth-child(even),
+.portrait.bride.reveal-target { transform: translateX(34px); }
+.gallery img.reveal-target.is-visible,
+.portrait.groom.reveal-target.is-visible,
+.portrait.bride.reveal-target.is-visible { transform: translateX(0); }
 .gallery img.reveal-target:hover { transform: translateY(0) scale(1.015); }
+.gallery img.reveal-target,
+.portrait.reveal-target {
+  transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
+}
+.gallery .memory-top-left.reveal-target,
+.gallery .memory-wide.reveal-target,
+.gallery .memory-tall.reveal-target,
+.gallery .memory-bottom-one.reveal-target,
+.gallery .memory-last-one.reveal-target { transform: translateX(-34px); }
+.gallery .memory-top-right.reveal-target,
+.gallery .memory-small-one.reveal-target,
+.gallery .memory-small-two.reveal-target,
+.gallery .memory-bottom-two.reveal-target,
+.gallery .memory-last-two.reveal-target { transform: translateX(34px); }
+.gallery .memory-top-center.reveal-target { transform: translateX(34px); }
+.gallery .memory-bottom-one.reveal-target { transform: translateX(-80px); transition-delay: 0s; }
+.gallery .memory-bottom-two.reveal-target { transform: translateX(80px); transition-delay: .16s; }
+.gallery .memory-bottom-one.reveal-target.is-visible { animation: galleryFromLeft 1.5s cubic-bezier(.22, 1, .36, 1) both; }
+.gallery .memory-bottom-two.reveal-target.is-visible { animation: galleryFromRight 1.5s .2s cubic-bezier(.22, 1, .36, 1) both; }
+.gallery .memory-top-left.reveal-target.is-visible,
+.gallery .memory-wide.reveal-target.is-visible,
+.gallery .memory-tall.reveal-target.is-visible,
+.gallery .memory-bottom-one.reveal-target.is-visible,
+.gallery .memory-last-one.reveal-target.is-visible,
+.gallery .memory-top-right.reveal-target.is-visible,
+.gallery .memory-small-one.reveal-target.is-visible,
+.gallery .memory-small-two.reveal-target.is-visible,
+.gallery .memory-bottom-two.reveal-target.is-visible,
+.gallery .memory-last-two.reveal-target.is-visible,
+.gallery .memory-top-center.reveal-target.is-visible { transform: translate(0); }
+
+/* Entrance effects inspired by the reference invitation. */
+.motion-target { opacity: 0; will-change: opacity, transform; }
+.motion-target.is-visible { animation: var(--motion-animation) var(--motion-duration, .9s) both; animation-delay: var(--motion-delay, 0s); }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-42px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(42px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes bounceIn { 0% { opacity: 0; transform: scale(.72); } 60% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes rotateInDownRight { from { opacity: 0; transform: rotate(-12deg) translate(28px, -24px); } to { opacity: 1; transform: rotate(0) translate(0, 0); } }
+.cover h1.motion-target { animation-name: coverHeadlineIn; }
+.cover-script.motion-target { animation-name: coverScriptIn; }
+@keyframes coverHeadlineIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 34px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes coverScriptIn { from { opacity: 0; transform: translate(-50%, 34px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes coverPhotoZoom { from { opacity: .82; transform: scale(1.045); } to { opacity: 1; transform: scale(1); } }
+@keyframes coverShadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes galleryFromLeft { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes galleryFromRight { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .reveal-target { opacity: 1; transform: none; transition: none; }
+  .motion-target { opacity: 1; animation: none !important; }
 }
