@@ -1155,6 +1155,29 @@ input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible
 .portrait.reveal-target {
   transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
 }
+
+/* Gallery images should never appear blank while the reveal animation waits
+   for IntersectionObserver. The browser can paint them immediately; motion
+   is kept for the surrounding content instead. */
+.gallery img.reveal-target {
+  opacity: 1;
+  transform: none;
+  transition: filter .35s ease, transform .35s ease;
+}
+
+/* Keep the curtain as a real loading screen, but let it open as soon as the
+   first-screen assets are ready instead of waiting a fixed three seconds. */
+.paper-curtain-panel { background-color: #f7f6f1; transition-duration: .7s; }
+.cover-photo { animation: none; opacity: 1; transform: none; }
+.cover-shade { animation: none; opacity: 1; }
+.cover h1.motion-target,
+.cover-date.motion-target,
+.cover-script.motion-target {
+  opacity: 1;
+  animation: none !important;
+}
+.cover h1.motion-target { transform: translate(-50%, -50%); }
+.cover-script.motion-target { transform: translateX(-50%); }
 .gallery .memory-top-left.reveal-target,
 .gallery .memory-wide.reveal-target,
 .gallery .memory-tall.reveal-target,

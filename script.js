@@ -4,18 +4,21 @@ const SUPABASE_KEY = "sb_publishable_TGsACZGon5iVAI4us9f5mQ_aHLR2vq8";
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const paperCurtain = document.getElementById("paper-curtain");
-const openPaperCurtain = () => {
+const openPaperCurtain = async () => {
   if (!paperCurtain || paperCurtain.dataset.openStarted) return;
   paperCurtain.dataset.openStarted = "1";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     paperCurtain.classList.add("open");
     return;
   }
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      window.setTimeout(() => paperCurtain.classList.add("open"), 300);
-    });
-  });
+  const cover = document.querySelector(".cover-photo");
+  const coverReady = cover?.complete && cover.naturalWidth
+    ? cover.decode?.().catch(() => {})
+    : new Promise((resolve) => cover?.addEventListener("load", resolve, { once: true }));
+  const fontsReady = document.fonts?.ready || Promise.resolve();
+  const safetyLimit = new Promise((resolve) => window.setTimeout(resolve, 1800));
+  await Promise.race([Promise.all([coverReady, fontsReady]), safetyLimit]);
+  paperCurtain.classList.add("open");
 };
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", openPaperCurtain, { once: true });

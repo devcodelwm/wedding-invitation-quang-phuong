@@ -19,6 +19,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=DM+Serif+Display&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Keep the first-screen image eager and defer everything below it while
+    // the parser is still building the page.
+    const deferImages = (root) => {
+      root.querySelectorAll?.("img:not(.cover-photo)").forEach((image) => {
+        image.loading = "lazy";
+        image.decoding = "async";
+      });
+    };
+    new MutationObserver((records) => records.forEach((record) =>
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          if (node.matches?.(".cover-photo")) {
+            node.fetchPriority = "high";
+            node.decoding = "async";
+          } else if (node.matches?.("img")) {
+            node.loading = "lazy";
+            node.decoding = "async";
+          }
+          deferImages(node);
+        }
+      })
+    )).observe(document.documentElement, { childList: true, subtree: true });
+  </script>
 </head>
 <body>
   <div id="paper-curtain" aria-hidden="true">
