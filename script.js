@@ -1,5 +1,5 @@
 const calendar = document.getElementById("calendar");
-const firstWeekday = 0;
+const firstWeekday = 1;
 const daysInDecember = 31;
 
 for (let blank = 0; blank < firstWeekday; blank++) {
@@ -8,20 +8,9 @@ for (let blank = 0; blank < firstWeekday; blank++) {
 for (let day = 1; day <= daysInDecember; day++) {
   const cell = document.createElement("span");
   cell.textContent = day;
-  if (day === 26) cell.classList.add("marked");
+  if (day === 19) cell.classList.add("marked");
   calendar.appendChild(cell);
 }
-
-const weddingDate = new Date("2025-12-26T18:00:00+07:00").getTime();
-function updateCountdown() {
-  const remaining = Math.max(0, weddingDate - Date.now());
-  document.getElementById("days").textContent = Math.floor(remaining / 86400000).toString().padStart(2, "0");
-  document.getElementById("hours").textContent = Math.floor(remaining / 3600000 % 24).toString().padStart(2, "0");
-  document.getElementById("minutes").textContent = Math.floor(remaining / 60000 % 60).toString().padStart(2, "0");
-  document.getElementById("seconds").textContent = Math.floor(remaining / 1000 % 60).toString().padStart(2, "0");
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
 
 function showConfirmation(event) {
   event.preventDefault();
@@ -39,6 +28,26 @@ document.getElementById("gift-box").addEventListener("click", () => {
 });
 document.getElementById("gift-close").addEventListener("click", () => {
   giftDetails.hidden = true;
+});
+
+document.querySelectorAll(".download-qr").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error("Không tải được ảnh QR");
+      const blobUrl = URL.createObjectURL(await response.blob());
+      const downloadLink = document.createElement("a");
+      downloadLink.href = blobUrl;
+      downloadLink.download = link.getAttribute("download");
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      window.alert("Không thể tải ảnh QR. Vui lòng thử lại.");
+    }
+  });
 });
 
 const musicButton = document.getElementById("music-button");

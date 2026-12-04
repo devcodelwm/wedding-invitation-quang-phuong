@@ -126,7 +126,7 @@ button, input, textarea, select { font: inherit; }
   height: 790px;
   margin: auto;
   overflow: hidden;
-  border-radius: 95px 95px 0 0;
+  border-radius: 95px;
 }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .portrait-caption {
@@ -301,7 +301,7 @@ button, input, textarea, select { font: inherit; }
   .invitation-site { width: 100%; zoom: 1; }
   .cover { min-height: 100svh; height: 100svh; }
   .couple { min-height: unset; padding: 65px 22px 55px; }
-  .portrait { width: 100%; height: min(130vw, 790px); border-radius: 60px 60px 0 0; }
+  .portrait { width: 100%; height: min(130vw, 790px); border-radius: 60px; }
   .bride { height: min(135vw, 790px); }
   .formal-invite { min-height: unset; padding: 75px 18px; }
   .parents { gap: 8px; }
@@ -356,7 +356,7 @@ button, input, textarea, select { font: inherit; }
 
 .couple {
   position: relative;
-  height: 2035px;
+  height: 2140px;
   min-height: 0;
   padding: 0;
   overflow: hidden;
@@ -401,7 +401,7 @@ button, input, textarea, select { font: inherit; }
   width: 527px;
   height: 789px;
   margin: 0;
-  border-radius: 110px 110px 0 0;
+  border-radius: 110px;
 }
 .portrait.groom { top: 440px; }
 .portrait.bride { top: 1260px; height: 840px; }
@@ -417,7 +417,7 @@ button, input, textarea, select { font: inherit; }
 .portrait-caption h3 { margin-top: 6px; font-size: 48px; }
 
 .formal-invite {
-  height: 1782px;
+  height: 1300px;
   min-height: 0;
   padding: 0;
   overflow: hidden;
@@ -513,20 +513,22 @@ button, input, textarea, select { font: inherit; }
 }
 .couple-names h2, .couple-names > span { position: absolute; margin: 0; }
 .couple-names h2 {
-  left: 87px;
-  width: 453px;
+  left: 0;
+  width: 100%;
   font-size: 38px;
   line-height: 1.25;
   letter-spacing: 1px;
+  text-align: center;
 }
 .couple-names h2:first-child { top: 765px; }
 .couple-names h2:last-child { top: 897px; }
 .couple-names > span {
   top: 829px;
-  left: 247px;
-  width: 131px;
+  left: 0;
+  width: 100%;
   font-family: "Great Vibes", cursive;
   font-size: 55px;
+  text-align: center;
 }
 .wedding-day {
   position: absolute;
@@ -575,26 +577,18 @@ button, input, textarea, select { font: inherit; }
 }
 .ceremony-stamp { position: absolute; top: 1290px; left: 87px; width: 459px; margin: 0; padding: 19px 0; }
 
-/* Invitation information panel: match the clean paper-card composition of
-   the reference instead of stacking the family block above the names. */
-.formal-invite .parents,
-.formal-invite .crest,
-.formal-invite .overline,
-.formal-invite .guest-title,
-.formal-invite .invite-copy { display: none; }
+/* Keep the family details visible above the invitation text. */
 .formal-invite .couple-names h2 {
-  left: 20px;
-  width: 590px;
+  left: 0;
+  width: 100%;
   font-size: 46px;
   line-height: 1.25;
   white-space: nowrap;
 }
-.formal-invite .couple-names h2:first-child { top: 20px; }
-.formal-invite .couple-names h2:last-child { top: 178px; }
-.formal-invite .couple-names > span { top: 104px; }
-.formal-invite .wedding-day {
-  top: 270px;
-}
+.formal-invite .couple-names h2:first-child { top: 765px; }
+.formal-invite .couple-names h2:last-child { top: 897px; }
+.formal-invite .couple-names > span { top: 829px; }
+.formal-invite .wedding-day { top: 984px; }
 .formal-invite .wedding-day::before,
 .formal-invite .wedding-day::after {
   position: absolute;
@@ -617,24 +611,9 @@ button, input, textarea, select { font: inherit; }
 .formal-invite .wedding-day .time-hour { left: 87px; }
 .formal-invite .wedding-day .time-day { left: 445px; }
 .formal-invite .wedding-day .lunar-date { top: 239px; font-size: 18px; }
-.formal-invite .ceremony-stamp {
-  top: 600px;
-  left: 0;
-  width: 100%;
-  border: 0;
-  padding: 0;
-  font-size: 38px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-.formal-invite .venue { top: 675px; }
-.formal-invite .venue > span { font-size: 36px; }
-.formal-invite .venue h3 { margin-top: 20px; font-size: 30px; }
-.formal-invite { height: 1100px; }
-
 .calendar-section {
   position: relative;
-  height: 1242px;
+  height: 1060px;
   min-height: 0;
   padding: 0;
   overflow: hidden;
@@ -991,6 +970,8 @@ button, input, textarea, select { font: inherit; }
 .gift-details h4 { font-family: Montserrat, sans-serif; font-size: 12px; }
 .gift-close { position: absolute; top: 10px; right: 15px; border: 0; background: none; font-size: 32px; }
 .qr-placeholder { width: 100px; height: 100px; margin: 18px auto; border: 1px solid #ddd; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #eee 5px, #eee 7px); }
+.qr-code { display: block; width: 100%; max-width: 260px; height: auto; margin: 18px auto; object-fit: contain; }
+.download-qr { display: inline-block; margin: 4px; padding: 8px 12px; color: inherit; border: 1px solid #d5cfbf; text-decoration: none; cursor: pointer; }
 
 .rsvp-section {
   position: relative;
@@ -1071,7 +1052,7 @@ button, input, textarea, select { font: inherit; }
 img { display: block; }
 .portrait.groom,
 .portrait.bride {
-  border-radius: 110px 110px 0 0;
+  border-radius: 110px;
   overflow: hidden;
 }
 
