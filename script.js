@@ -1,4 +1,26 @@
 const calendar = document.getElementById("calendar");
+
+const paperCurtain = document.getElementById("paper-curtain");
+const openPaperCurtain = () => {
+  if (!paperCurtain || paperCurtain.dataset.openStarted) return;
+  paperCurtain.dataset.openStarted = "1";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    paperCurtain.classList.add("open");
+    return;
+  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      window.setTimeout(() => paperCurtain.classList.add("open"), 300);
+    });
+  });
+};
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", openPaperCurtain, { once: true });
+} else {
+  openPaperCurtain();
+}
+window.addEventListener("load", openPaperCurtain, { once: true });
+
 const firstWeekday = 1;
 const daysInDecember = 31;
 

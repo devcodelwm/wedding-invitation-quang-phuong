@@ -32,6 +32,39 @@ body {
   font-family: "Noto Serif", Georgia, serif;
 }
 button, input, textarea, select { font: inherit; }
+#paper-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+}
+.paper-curtain-panel {
+  position: absolute;
+  top: 0;
+  width: 51vw;
+  height: 100dvh;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 3s cubic-bezier(.22,.61,.36,1);
+}
+.paper-curtain-panel.left {
+  left: 0;
+  z-index: 1;
+  background-image: url("https://w.ladicdn.com/6801c7e1fbbd4d001283dac2/trai-20260728121543-rknho.jpg");
+  background-position: right center;
+}
+.paper-curtain-panel.right {
+  right: 0;
+  z-index: 2;
+  width: 76vw;
+  background-image: url("https://w.ladicdn.com/6801c7e1fbbd4d001283dac2/rbg/1785240236267_2069001790155942459_4399225845493035136_135ce6d6ea12886cd13df02fa967d748-20260728122325-kb6na.png");
+  background-position: left center;
+}
+#paper-curtain.open .paper-curtain-panel.left { transform: translateX(-102%); }
+#paper-curtain.open .paper-curtain-panel.right { transform: translateX(102%); }
 .invitation-site {
   width: 630px;
   margin: 0 auto;
