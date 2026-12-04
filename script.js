@@ -1,4 +1,7 @@
 const calendar = document.getElementById("calendar");
+const SUPABASE_URL = "https://dsudcgdkmswtuizxnmsx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TGsACZGon5iVAI4us9f5mQ_aHLR2vq8";
+const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const paperCurtain = document.getElementById("paper-curtain");
 const openPaperCurtain = () => {
@@ -34,8 +37,43 @@ for (let day = 1; day <= daysInDecember; day++) {
   calendar.appendChild(cell);
 }
 
-function showConfirmation(event) {
+async function showConfirmation(event) {
   event.preventDefault();
+  const form = event.currentTarget;
+  let payload;
+
+  if (form.id === "rsvp-form") {
+    const inputs = form.querySelectorAll("input");
+    const selects = form.querySelectorAll("select");
+    payload = {
+      name: inputs[0]?.value.trim() || "",
+      phone: inputs[1]?.value.trim() || "",
+      attendance: form.querySelector('input[name="attending"]:checked')?.parentElement.textContent.trim() || "",
+      party: selects[0]?.value || "",
+      guests: selects[1]?.value || ""
+    };
+  } else if (form.id === "wishes-form") {
+    const inputs = form.querySelectorAll("input, textarea");
+    payload = {
+      name: inputs[0]?.value.trim() || "",
+      message: inputs[1]?.value.trim() || ""
+    };
+  }
+
+  let saved = false;
+  if (supabaseClient) {
+    const table = form.id === "rsvp-form" ? "rsvps" : "wishes";
+    const { error } = await supabaseClient.from(table).insert(payload);
+    saved = !error;
+    if (error) console.error("Supabase insert failed:", error);
+  }
+  if (!saved) {
+    const stored = JSON.parse(localStorage.getItem("weddingInvitationData") || '{"rsvps":[],"wishes":[]}');
+    const localPayload = { ...payload, createdAt: new Date().toISOString() };
+    stored[form.id === "rsvp-form" ? "rsvps" : "wishes"].unshift(localPayload);
+    localStorage.setItem("weddingInvitationData", JSON.stringify(stored));
+  }
+  form.reset();
   const toast = document.getElementById("toast");
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 3000);
